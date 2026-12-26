@@ -19,3 +19,27 @@ Reference: [Solana post-quantum transaction signing](https://solana.com/upgrades
 - Interview potential customers before monetization. Potential model: free CLI with paid CI dashboards and support.
 - Threat-model and independent review before making any security guarantee or mainnet tool.
 No token, sale, wallet, payment, custody, investment return, or fundraising is implemented. Product demand and commercial viability are unproven.
+
+## Compatibility receipts (experimental)
+`pq_compat.py` exports nine deterministic synthetic fixtures for SIMD-0385/0759
+wire shapes, with version byte, signature layout, malformed/truncated/oversize
+cases and SHA-256 identifiers. They contain deliberately invalid dummy
+signatures, not real keys, and **must never be submitted to a blockchain**.
+
+```sh
+python pq_compat.py vectors > vectors.json
+python pq_compat.py selftest
+python pq_compat.py receipt adapter-results.json
+python -m unittest -v
+```
+
+An adapter under test should parse each `wire_base64`, then emit a JSON object
+whose keys are fixture IDs and values match the documented `expected` shape or
+error. `receipt` checks exact matches, rejects missing/extra vector IDs and
+produces a deterministic SHA-256-bound report. It does not execute the adapter
+or independently certify its responses. The self-test only verifies our own
+reference shape parser. Configuration masks other than zero are not covered;
+this is not full Solana transaction sanitization, RPC interoperability,
+cryptographic verification, or mainnet evidence. Next: test a pinned external
+SDK/indexer implementation against the same vectors, document actual differences,
+and verify behavior against read-only Edgenet responses.
