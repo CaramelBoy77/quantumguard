@@ -34,3 +34,9 @@ jobs:
         run: |
           python -B migration_report.py > actual-migration-report.json
           cmp migration-report.json actual-migration-report.json
+      - name: Reproduce pinned Qavvi interoperability
+        run: |
+          git clone --quiet --no-checkout https://github.com/qavvi/solana-readiness-action.git "$RUNNER_TEMP/qavvi-action"
+          git -C "$RUNNER_TEMP/qavvi-action" checkout --quiet bc585ea671e325c70ff6e84581a46f238b6774ca
+          python -B qavvi_probe.py --action-dir "$RUNNER_TEMP/qavvi-action" > actual-qavvi-report.json
+          cmp qavvi-report.json actual-qavvi-report.json
