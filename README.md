@@ -102,3 +102,19 @@ action against published, expired or synthetic fixtures. The measured
 [receipt](qavvi-report.json) separates envelope decoding, cryptographic
 authentication, size headroom and public replay evidence. No network
 submission, wallet access or endorsement is involved.
+
+## Static scanner benchmark
+
+The [measured scanner review](scanner-review.json) evaluates the pinned MIT
+[Solana program-examples corpus](https://github.com/solana-developers/program-examples/tree/dbda10716155e8a00ca2023d8660c32035bf17c4): 869 files, zero skipped.
+The revised scanner reports 137 review hints instead of 171: 101 explicit
+legacy/v0 calls (including 66 previously missed) and 36 API references, all
+in test paths. It removes 96 camelCase variable matches and four PDA-only
+derivation hints. These are corpus-specific observations, not vulnerability
+counts or an accuracy claim. The JSON includes reproducibility instructions
+and limitations.
+
+A clean checkout with Git automatic CRLF conversion previously broke evidence
+file hashes on Windows. The repository now pins LF for text files; a fresh
+Windows checkout of the tested change passed all 19 unit tests and reproduced
+the migration report after normalizing stdout line endings.
