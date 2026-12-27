@@ -1,0 +1,66 @@
+{
+  "schema": "quantumguard.scanner-review.v1",
+  "upstream": {
+    "url": "https://github.com/solana-developers/program-examples",
+    "commit": "dbda10716155e8a00ca2023d8660c32035bf17c4",
+    "license": "MIT",
+    "license_sha256": "fa80980ce1eadee6a9aaa1b597c2d86543a3e83621e2769a802637e4535a3871"
+  },
+  "baseline": {
+    "quantumguard_commit": "809290e878f8eac00642a4e751511c42788e4a78",
+    "scanner_sha256": "f87e34eb9d22651c6cac1c2cf1f3544f552c29ed3bc7cee9cdec80ada337f1d0",
+    "files_scanned": 869,
+    "files_skipped": 0,
+    "total_hints": 171,
+    "rule_counts": {
+      "QG001": 167,
+      "QG002": 4
+    },
+    "manual_categories": {
+      "versioned_type_import_or_reference": 36,
+      "explicit_legacy_constructor": 35,
+      "camelcase_variable_reference": 96,
+      "pda_derivation_not_signature": 4
+    },
+    "explicit_kit_v0_missed": 66
+  },
+  "revised": {
+    "scanner_sha256": "fcb86e26697c25ee7b1afb85abf0cf395d37b9792cb83c8ee2df231593e02db6",
+    "tests_sha256": "cbd0d5a69a64c5a00aa06315e64d2d9951097db4cd9c14bbcab9ac8871d2f143",
+    "files_scanned": 869,
+    "files_skipped": 0,
+    "total_hints": 137,
+    "by_rule_signal_context": [
+      {
+        "rule": "QG001",
+        "signal": "explicit-legacy-or-v0",
+        "path_context": "test-path",
+        "count": 101
+      },
+      {
+        "rule": "QG001",
+        "signal": "versioned-api-reference",
+        "path_context": "test-path",
+        "count": 36
+      }
+    ]
+  },
+  "changes": [
+    "Case-sensitive transaction API detection removes 96 camelCase variable matches in this corpus.",
+    "Explicit v0 or legacy construction distinguishes 101 hints, including 66 previously missed Kit v0 calls.",
+    "Known PDA-only derivation does not count as signing; four observed import/use hints removed.",
+    "Test paths are labeled so reviewers can distinguish test fixtures from other locations."
+  ],
+  "reproduce": [
+    "git clone https://github.com/solana-developers/program-examples.git",
+    "git -C program-examples checkout dbda10716155e8a00ca2023d8660c32035bf17c4",
+    "python quantumguard.py program-examples",
+    "python -m unittest -v"
+  ],
+  "limitations": [
+    "Single pinned corpus, not representative evidence of global accuracy or production deployment.",
+    "Lexical pattern matching, not AST or data-flow analysis; aliases, complex expression forms, and other cases may be missed.",
+    "Path context is a heuristic; no key handling, cryptographic verification, or security certification.",
+    "Only aggregate counts and metadata; no upstream code redistributed."
+  ]
+}
