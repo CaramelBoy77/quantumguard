@@ -1,0 +1,266 @@
+{
+  "schema": "quantumguard.qavvi-interoperability.v1",
+  "source": "https://github.com/qavvi/solana-readiness-action/tree/bc585ea671e325c70ff6e84581a46f238b6774ca",
+  "bundle_sha256": "f29628e82b8baf50f6eb27074b8eba98f16304564d89e4e6c5e2c1e44252ac82",
+  "public_fixtures": {
+    "legacy-transfer.bin": "b38f7be43f37e44d2e565694d596abddc22f94d8e89327565ca18ad103fd4424",
+    "mixed-transfer.bin": "d246626477b5a76ecb022f4fd61a63c4438fcc7ff09a6ec8afbfa45c15296347",
+    "readiness-transfer.json": "4d7cba9633dffaa285035452737f13502359b6197c573109f03c107d7e2b33a5"
+  },
+  "runtime": "v24.24.0",
+  "dummy_codec_shape_pass": true,
+  "checks": [
+    {
+      "id": "legacy-accepted",
+      "fixture_sha256": "b38f7be43f37e44d2e565694d596abddc22f94d8e89327565ca18ad103fd4424",
+      "expected": {
+        "passed": "true",
+        "signatures-verified": "true",
+        "projected-bytes": "3898"
+      },
+      "actual": {
+        "passed": "true",
+        "issues": "",
+        "format": "legacy",
+        "signatures-verified": "true",
+        "fee-payer-scheme": "Ed25519",
+        "ml-dsa-44": "0",
+        "ed25519": "1",
+        "wire-bytes": "215",
+        "projected-bytes": "3898",
+        "remaining-bytes": "4294",
+        "balance-replay-verified": "false"
+      },
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "mixed-accepted",
+      "fixture_sha256": "d246626477b5a76ecb022f4fd61a63c4438fcc7ff09a6ec8afbfa45c15296347",
+      "expected": {
+        "passed": "true",
+        "signatures-verified": "true",
+        "projected-bytes": "7664",
+        "remaining-bytes": "528"
+      },
+      "actual": {
+        "passed": "true",
+        "issues": "",
+        "format": "v2",
+        "signatures-verified": "true",
+        "fee-payer-scheme": "ML-DSA-44",
+        "ml-dsa-44": "1",
+        "ed25519": "1",
+        "wire-bytes": "3995",
+        "projected-bytes": "7664",
+        "remaining-bytes": "528",
+        "balance-replay-verified": "false"
+      },
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "exact-headroom",
+      "fixture_sha256": "d246626477b5a76ecb022f4fd61a63c4438fcc7ff09a6ec8afbfa45c15296347",
+      "expected": {
+        "passed": "true",
+        "remaining-bytes": "528"
+      },
+      "actual": {
+        "passed": "true",
+        "issues": "",
+        "format": "v2",
+        "signatures-verified": "true",
+        "fee-payer-scheme": "ML-DSA-44",
+        "ml-dsa-44": "1",
+        "ed25519": "1",
+        "wire-bytes": "3995",
+        "projected-bytes": "7664",
+        "remaining-bytes": "528",
+        "balance-replay-verified": "false"
+      },
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "headroom-plus-one",
+      "fixture_sha256": "d246626477b5a76ecb022f4fd61a63c4438fcc7ff09a6ec8afbfa45c15296347",
+      "expected": {
+        "passed": "false",
+        "issues": "insufficient-room"
+      },
+      "actual": {
+        "passed": "false",
+        "issues": "insufficient-room",
+        "format": "v2",
+        "signatures-verified": "true",
+        "fee-payer-scheme": "ML-DSA-44",
+        "ml-dsa-44": "1",
+        "ed25519": "1",
+        "wire-bytes": "3995",
+        "projected-bytes": "7664",
+        "remaining-bytes": "528",
+        "balance-replay-verified": "false"
+      },
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "mixed-plan",
+      "fixture_sha256": "d246626477b5a76ecb022f4fd61a63c4438fcc7ff09a6ec8afbfa45c15296347",
+      "expected": {
+        "passed": "true",
+        "plan-projected-bytes": "3995",
+        "plan-remaining-bytes": "4197"
+      },
+      "actual": {
+        "passed": "true",
+        "issues": "",
+        "format": "v2",
+        "signatures-verified": "true",
+        "fee-payer-scheme": "ML-DSA-44",
+        "ml-dsa-44": "1",
+        "ed25519": "1",
+        "wire-bytes": "3995",
+        "projected-bytes": "7664",
+        "remaining-bytes": "528",
+        "balance-replay-verified": "false",
+        "plan-fee-payer-scheme": "ML-DSA-44",
+        "plan-ml-dsa-44": "1",
+        "plan-ed25519": "1",
+        "plan-projected-bytes": "3995",
+        "plan-remaining-bytes": "4197",
+        "plan-fits": "true"
+      },
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "all-pq-required",
+      "fixture_sha256": "d246626477b5a76ecb022f4fd61a63c4438fcc7ff09a6ec8afbfa45c15296347",
+      "expected": {
+        "passed": "false",
+        "issues": "ed25519-present"
+      },
+      "actual": {
+        "passed": "false",
+        "issues": "ed25519-present",
+        "format": "v2",
+        "signatures-verified": "true",
+        "fee-payer-scheme": "ML-DSA-44",
+        "ml-dsa-44": "1",
+        "ed25519": "1",
+        "wire-bytes": "3995",
+        "projected-bytes": "7664",
+        "remaining-bytes": "528",
+        "balance-replay-verified": "false"
+      },
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "signed-byte-mutation",
+      "fixture_sha256": "d84846f5ea096e7c92ce8beb1d4de1bde17cd80ec71b57b06eb45ea2fd7244cb",
+      "expected": {
+        "passed": "false",
+        "issues": "invalid-transaction"
+      },
+      "actual": {
+        "passed": "false",
+        "issues": "invalid-transaction"
+      },
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "codec-shape-is-not-authentication",
+      "fixture_sha256": "5594f62dff9b9e298a7eb8b726f15573010ad1c880a1549d4905a101cacf891e",
+      "expected": {
+        "passed": "false",
+        "issues": "invalid-transaction"
+      },
+      "actual": {
+        "passed": "false",
+        "issues": "invalid-transaction"
+      },
+      "exit": 1,
+      "matched": true
+    },
+    {
+      "id": "public-replay",
+      "fixture_sha256": "4d7cba9633dffaa285035452737f13502359b6197c573109f03c107d7e2b33a5",
+      "expected": {
+        "passed": "true",
+        "balance-replay-verified": "true"
+      },
+      "actual": {
+        "passed": "true",
+        "issues": "",
+        "format": "v2",
+        "signatures-verified": "true",
+        "fee-payer-scheme": "ML-DSA-44",
+        "ml-dsa-44": "1",
+        "ed25519": "0",
+        "wire-bytes": "3898",
+        "projected-bytes": "3898",
+        "remaining-bytes": "4294",
+        "balance-replay-verified": "true"
+      },
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "pinned-zero-growth",
+      "fixture_sha256": "4d7cba9633dffaa285035452737f13502359b6197c573109f03c107d7e2b33a5",
+      "expected": {
+        "passed": "true",
+        "baseline-pinned": "true",
+        "projected-growth-bytes": "0"
+      },
+      "actual": {
+        "passed": "true",
+        "issues": "",
+        "format": "v2",
+        "signatures-verified": "true",
+        "fee-payer-scheme": "ML-DSA-44",
+        "ml-dsa-44": "1",
+        "ed25519": "0",
+        "wire-bytes": "3898",
+        "projected-bytes": "3898",
+        "remaining-bytes": "4294",
+        "balance-replay-verified": "true",
+        "baseline-pinned": "true",
+        "baseline-format": "legacy",
+        "baseline-signatures-verified": "true",
+        "baseline-wire-bytes": "215",
+        "baseline-projected-bytes": "3898",
+        "baseline-remaining-bytes": "4294",
+        "projected-growth-bytes": "0",
+        "growth-remaining-bytes": "0"
+      },
+      "exit": 0,
+      "matched": true
+    },
+    {
+      "id": "wrong-baseline-pin",
+      "fixture_sha256": "4d7cba9633dffaa285035452737f13502359b6197c573109f03c107d7e2b33a5",
+      "expected": {
+        "passed": "false",
+        "issues": "invalid-baseline"
+      },
+      "actual": {
+        "passed": "false",
+        "issues": "invalid-baseline"
+      },
+      "exit": 1,
+      "matched": true
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "Public expired/synthetic examples only. No live transaction or network finality.",
+    "Qavvi action verification and QuantumGuard envelope parsing are distinct checks; no complete protocol certification.",
+    "Node permissions constrain local file access, not an absolute sandbox."
+  ],
+  "receipt_sha256": "9da53c5f003bff67920c4503cfa0bd7fd1faecb0ed39519c8c05163e2613f46e"
+}
