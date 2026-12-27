@@ -1,0 +1,248 @@
+{
+  "schema": "quantumguard.js-sdk-observations.v1",
+  "source": "https://github.com/anza-xyz/kit",
+  "npm_package": "@solana/transactions",
+  "license": "MIT",
+  "runtime": "v24.24.0",
+  "lock_sha256": "fb5d04c23a9d7d6d307b94de594e0c24ec7a9f198c97e2830a0dc0484bd81c5b",
+  "packages": [
+    {
+      "label": "experimental",
+      "version": "8.7.0-experimental-20261222145545",
+      "integrity": "sha512-DeeZBUmZXwa+MC8Ji9WjJpx7vgeKe6uBVCvTdmBAF8LOn5oCSWjRbFziWV9M8W+kEjUjaxdOBrrziosf9rZC2w=="
+    },
+    {
+      "label": "stable",
+      "version": "8.7.0",
+      "integrity": "sha512-4S752dzLB8E7aajZgJmO9bO1hEzsUyZ1psYpLrhFZbh+m7vh8L6LVdiow8IbyWeyqyWm+rRS2BtyqFmBRtZ9Kg=="
+    }
+  ],
+  "fixture_bundle_sha256": "3c115d859911c14fcda5072537bc20a4f58099fc3ac93a0d13809e3630eb4ee0",
+  "profile": "offline codec and size guard; invalid synthetic signatures, no cryptographic verification",
+  "observations": [
+    {
+      "sdk": "experimental",
+      "id": "v1-ed25519",
+      "wire_sha256": "9cb800dadf02439c0fb605c67ee49168a786e6c1a835fccaf2cde7226fce5b17",
+      "wire_bytes": 174,
+      "decoded": true,
+      "read_bytes": 174,
+      "message_bytes": 110,
+      "wire_version": 1,
+      "signature_slot_lengths": [
+        null
+      ],
+      "exact_roundtrip": true,
+      "sdk_size_limit": 8192,
+      "within_size_limit": true,
+      "fully_signed_flag": false
+    },
+    {
+      "sdk": "experimental",
+      "id": "v2-ed25519",
+      "wire_sha256": "f27dda15884ca58b58cf8b58eb3e6689f24684e5d71edddddf38de799f44146f",
+      "wire_bytes": 175,
+      "decoded": true,
+      "read_bytes": 175,
+      "message_bytes": 110,
+      "wire_version": 2,
+      "signature_slot_lengths": [
+        null
+      ],
+      "exact_roundtrip": true,
+      "sdk_size_limit": 8192,
+      "within_size_limit": true,
+      "fully_signed_flag": false
+    },
+    {
+      "sdk": "experimental",
+      "id": "v2-ml-dsa-44",
+      "wire_sha256": "a8d2e1c80220790660eea7bb36b9e4ff3eda3c4e05ee49df0e18c21fdc49d355",
+      "wire_bytes": 3844,
+      "decoded": true,
+      "read_bytes": 3844,
+      "message_bytes": 110,
+      "wire_version": 2,
+      "signature_slot_lengths": [
+        3734
+      ],
+      "exact_roundtrip": true,
+      "sdk_size_limit": 8192,
+      "within_size_limit": true,
+      "fully_signed_flag": true
+    },
+    {
+      "sdk": "experimental",
+      "id": "v2-mixed",
+      "wire_sha256": "5594f62dff9b9e298a7eb8b726f15573010ad1c880a1549d4905a101cacf891e",
+      "wire_bytes": 3941,
+      "decoded": true,
+      "read_bytes": 3941,
+      "message_bytes": 142,
+      "wire_version": 2,
+      "signature_slot_lengths": [
+        null,
+        3734
+      ],
+      "exact_roundtrip": true,
+      "sdk_size_limit": 8192,
+      "within_size_limit": true,
+      "fully_signed_flag": false
+    },
+    {
+      "sdk": "experimental",
+      "id": "unknown-scheme",
+      "wire_sha256": "74a36f2218cfe26bc5d4013aa15fd0040575924d05b880cd3d6e49070d8c36be",
+      "wire_bytes": 175,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 5663041,
+      "error_message": "Typed signature scheme 255 is not supported. Kit supports Ed25519 (0) and ML-DSA-44 (1) typed signatures."
+    },
+    {
+      "sdk": "experimental",
+      "id": "truncated-pq",
+      "wire_sha256": "c6e0e383c39d8069d98b751a3f6e6adb65277717f7f6ee95b68dc2753f3c276d",
+      "wire_bytes": 3843,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 8078001,
+      "error_message": "Codec [typedSignature] expected 3734 bytes, got 3733."
+    },
+    {
+      "sdk": "experimental",
+      "id": "trailing-byte",
+      "wire_sha256": "3831a12bf7af4d73fafa59c1eedd0f0626bce3227ab894ac0c1dae410d006a76",
+      "wire_bytes": 3845,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 5663043,
+      "error_message": "Found 1 unexpected bytes after the typed signatures of a v2 transaction. Typed signatures must end at the end of the transaction."
+    },
+    {
+      "sdk": "experimental",
+      "id": "oversize",
+      "wire_sha256": "b03fbe922e1bc541fcbfe92e645f524336c1b1371a7de256a380cc902df70625",
+      "wire_bytes": 8244,
+      "decoded": true,
+      "read_bytes": 8244,
+      "message_bytes": 4510,
+      "wire_version": 2,
+      "signature_slot_lengths": [
+        3734
+      ],
+      "exact_roundtrip": true,
+      "sdk_size_limit": 8192,
+      "within_size_limit": false,
+      "fully_signed_flag": true
+    },
+    {
+      "sdk": "experimental",
+      "id": "unsupported-version",
+      "wire_sha256": "32d596939245e7777851c7c9f92bbd1d756dcebcd8c9e68d4d5b26c7392b81b3",
+      "wire_bytes": 101,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 5663021,
+      "error_message": "This version of Kit does not support decoding transactions with version 3. The current max supported version is 2."
+    },
+    {
+      "sdk": "stable",
+      "id": "v1-ed25519",
+      "wire_sha256": "9cb800dadf02439c0fb605c67ee49168a786e6c1a835fccaf2cde7226fce5b17",
+      "wire_bytes": 174,
+      "decoded": true,
+      "read_bytes": 174,
+      "message_bytes": 110,
+      "wire_version": 1,
+      "signature_slot_lengths": [
+        null
+      ],
+      "exact_roundtrip": true,
+      "sdk_size_limit": 4096,
+      "within_size_limit": true,
+      "fully_signed_flag": false
+    },
+    {
+      "sdk": "stable",
+      "id": "v2-ed25519",
+      "wire_sha256": "f27dda15884ca58b58cf8b58eb3e6689f24684e5d71edddddf38de799f44146f",
+      "wire_bytes": 175,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 5663021,
+      "error_message": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+    },
+    {
+      "sdk": "stable",
+      "id": "v2-ml-dsa-44",
+      "wire_sha256": "a8d2e1c80220790660eea7bb36b9e4ff3eda3c4e05ee49df0e18c21fdc49d355",
+      "wire_bytes": 3844,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 5663021,
+      "error_message": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+    },
+    {
+      "sdk": "stable",
+      "id": "v2-mixed",
+      "wire_sha256": "5594f62dff9b9e298a7eb8b726f15573010ad1c880a1549d4905a101cacf891e",
+      "wire_bytes": 3941,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 5663021,
+      "error_message": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+    },
+    {
+      "sdk": "stable",
+      "id": "unknown-scheme",
+      "wire_sha256": "74a36f2218cfe26bc5d4013aa15fd0040575924d05b880cd3d6e49070d8c36be",
+      "wire_bytes": 175,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 5663021,
+      "error_message": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+    },
+    {
+      "sdk": "stable",
+      "id": "truncated-pq",
+      "wire_sha256": "c6e0e383c39d8069d98b751a3f6e6adb65277717f7f6ee95b68dc2753f3c276d",
+      "wire_bytes": 3843,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 5663021,
+      "error_message": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+    },
+    {
+      "sdk": "stable",
+      "id": "trailing-byte",
+      "wire_sha256": "3831a12bf7af4d73fafa59c1eedd0f0626bce3227ab894ac0c1dae410d006a76",
+      "wire_bytes": 3845,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 5663021,
+      "error_message": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+    },
+    {
+      "sdk": "stable",
+      "id": "oversize",
+      "wire_sha256": "b03fbe922e1bc541fcbfe92e645f524336c1b1371a7de256a380cc902df70625",
+      "wire_bytes": 8244,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 5663021,
+      "error_message": "This version of Kit does not support decoding transactions with version 2. The current max supported version is 1."
+    },
+    {
+      "sdk": "stable",
+      "id": "unsupported-version",
+      "wire_sha256": "32d596939245e7777851c7c9f92bbd1d756dcebcd8c9e68d4d5b26c7392b81b3",
+      "wire_bytes": 101,
+      "decoded": false,
+      "error_name": "SolanaError",
+      "error_code": 5663021,
+      "error_message": "This version of Kit does not support decoding transactions with version 3. The current max supported version is 1."
+    }
+  ],
+  "receipt_sha256": "5f3d00fed1bb8ea07f9eab685b98739edf4a895fdaabf9b9f007e437d2aea8c9"
+}
