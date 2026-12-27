@@ -70,3 +70,27 @@ python sdk_probe.py --sdk-dir solana-go --go go > sdk-observations.json
 Build dependencies may be downloaded. Use `--offline` after caching them.
 Next: compare a v2-aware independent implementation and public Edgenet data;
 then add an auditable CI integration and developer migration report.
+
+## Developer migration report
+
+Run the measured evidence through explicit migration gates:
+
+```sh
+python -B migration_report.py
+python -B migration_report.py --project path/to/your/project > local-review.json
+python -B -m unittest -v
+```
+
+The published [migration report](migration-report.json) is deterministic and
+binds the SDK receipts to the exact fixture hashes and dependency lock. It
+separates v1/v2 codec results, malformed-envelope rejection, and the explicit
+size guard from signature authentication and network interoperability. Stable
+Kit and the pinned pre-v2 Go codec block the tested v2 envelopes; experimental
+Kit decodes and exactly re-encodes the tested typed envelopes. The deliberately
+invalid ML-DSA-44 dummy slot can still return `fully_signed_flag=true`, and an
+oversize envelope can decode even when the size guard rejects it. Neither is
+proof of validity. Do not send these vectors to a network.
+
+With `--project`, only local static-review paths, line numbers and gate hints
+are emitted. No application is certified; even a clean scan may miss issues.
+The report and its tests are reproducible locally and in CI.
