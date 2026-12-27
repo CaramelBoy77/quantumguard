@@ -30,3 +30,7 @@ jobs:
         run: |
           node js_probe.mjs < vectors.json > actual-js-sdk-report.json
           cmp js-sdk-report.json actual-js-sdk-report.json
+      - name: Reproduce migration gates
+        run: |
+          python -B migration_report.py > actual-migration-report.json
+          cmp migration-report.json actual-migration-report.json
