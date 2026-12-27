@@ -1,0 +1,193 @@
+{
+  "schema": "quantumguard.migration-report.v1",
+  "scope": "offline measured references; not application or security certification",
+  "evidence_sha256": {
+    "js-sdk-report.json": "c25aa465bf68860d27fdb6213f84bc732745059091f7d87ac55290759c9fdf99",
+    "sdk-report.json": "1b1f0755828c7b14a90e52c01f078e51d5adcc6ef4dd71136903e108df568e4d",
+    "package-lock.json": "fb5d04c23a9d7d6d307b94de594e0c24ec7a9f198c97e2830a0dc0484bd81c5b"
+  },
+  "sdk_profiles": [
+    {
+      "sdk": "stable",
+      "version": "8.7.0",
+      "gates": [
+        {
+          "id": "v1-codec",
+          "status": "observed-pass",
+          "fixture_ids": [
+            "v1-ed25519"
+          ],
+          "action": "Preserve the exact v1 wire round trip."
+        },
+        {
+          "id": "v2-typed-codec",
+          "status": "blocked",
+          "fixture_ids": [
+            "v2-ed25519",
+            "v2-ml-dsa-44",
+            "v2-mixed"
+          ],
+          "action": "Use a v2-aware codec; test typed Ed25519, ML-DSA-44 and mixed signer envelopes."
+        },
+        {
+          "id": "malformed-rejection",
+          "status": "not-tested-v2",
+          "fixture_ids": [
+            "unknown-scheme",
+            "truncated-pq",
+            "trailing-byte",
+            "unsupported-version"
+          ],
+          "action": "Reject unknown schemes, truncation, trailing bytes and unsupported versions explicitly."
+        },
+        {
+          "id": "size-guard",
+          "status": "not-tested-v2",
+          "fixture_ids": [
+            "oversize"
+          ],
+          "action": "Call a version-specific size guard separately from decode before any future submission."
+        },
+        {
+          "id": "signature-authentication",
+          "status": "unverified",
+          "fixture_ids": [
+            "v2-ml-dsa-44"
+          ],
+          "action": "Do not treat populated slots as valid signatures."
+        },
+        {
+          "id": "network-interoperability",
+          "status": "unverified",
+          "fixture_ids": [],
+          "action": "Establish independently verified test-network evidence before any production claim."
+        }
+      ]
+    },
+    {
+      "sdk": "experimental",
+      "version": "8.7.0-experimental-20261222145545",
+      "gates": [
+        {
+          "id": "v1-codec",
+          "status": "observed-pass",
+          "fixture_ids": [
+            "v1-ed25519"
+          ],
+          "action": "Preserve the exact v1 wire round trip."
+        },
+        {
+          "id": "v2-typed-codec",
+          "status": "observed-pass",
+          "fixture_ids": [
+            "v2-ed25519",
+            "v2-ml-dsa-44",
+            "v2-mixed"
+          ],
+          "action": "Use a v2-aware codec; test typed Ed25519, ML-DSA-44 and mixed signer envelopes."
+        },
+        {
+          "id": "malformed-rejection",
+          "status": "observed-pass",
+          "fixture_ids": [
+            "unknown-scheme",
+            "truncated-pq",
+            "trailing-byte",
+            "unsupported-version"
+          ],
+          "action": "Reject unknown schemes, truncation, trailing bytes and unsupported versions explicitly."
+        },
+        {
+          "id": "size-guard",
+          "status": "observed-pass",
+          "fixture_ids": [
+            "oversize"
+          ],
+          "action": "Call a version-specific size guard separately from decode before any future submission."
+        },
+        {
+          "id": "signature-authentication",
+          "status": "unverified",
+          "fixture_ids": [
+            "v2-ml-dsa-44"
+          ],
+          "action": "Do not treat populated slots as valid signatures. Dummy input returned fully_signed_flag=true."
+        },
+        {
+          "id": "network-interoperability",
+          "status": "unverified",
+          "fixture_ids": [],
+          "action": "Establish independently verified test-network evidence before any production claim."
+        }
+      ]
+    },
+    {
+      "sdk": "go-pre-v2",
+      "version": "4f34c4daa22a71a1a7976431342e0d5b1f2706b1",
+      "gates": [
+        {
+          "id": "v1-codec",
+          "status": "observed-pass",
+          "fixture_ids": [
+            "v1-ed25519"
+          ],
+          "action": "Preserve the exact v1 wire round trip."
+        },
+        {
+          "id": "v2-typed-codec",
+          "status": "blocked",
+          "fixture_ids": [
+            "v2-ed25519",
+            "v2-ml-dsa-44",
+            "v2-mixed"
+          ],
+          "action": "Use a v2-aware codec; test typed Ed25519, ML-DSA-44 and mixed signer envelopes."
+        },
+        {
+          "id": "malformed-rejection",
+          "status": "not-tested-v2",
+          "fixture_ids": [
+            "unknown-scheme",
+            "truncated-pq",
+            "trailing-byte",
+            "unsupported-version"
+          ],
+          "action": "Reject unknown schemes, truncation, trailing bytes and unsupported versions explicitly."
+        },
+        {
+          "id": "size-guard",
+          "status": "not-tested-v2",
+          "fixture_ids": [
+            "oversize"
+          ],
+          "action": "Call a version-specific size guard separately from decode before any future submission."
+        },
+        {
+          "id": "signature-authentication",
+          "status": "unverified",
+          "fixture_ids": [
+            "v2-ml-dsa-44"
+          ],
+          "action": "Do not treat populated slots as valid signatures."
+        },
+        {
+          "id": "network-interoperability",
+          "status": "unverified",
+          "fixture_ids": [],
+          "action": "Establish independently verified test-network evidence before any production claim."
+        }
+      ]
+    }
+  ],
+  "application_review": {
+    "status": "not-scanned",
+    "action": "Run with --project to attach local review hints."
+  },
+  "limitations": [
+    "Observed-pass means fixture-specific evidence only, not broad SDK support.",
+    "Receipts are content-bound, not independently signed.",
+    "Dummy signatures are invalid; never submit them.",
+    "No real network execution, signature validation, custody or mainnet readiness is established."
+  ],
+  "report_sha256": "e9354d5fef7f54ac7a66e7f312c28e2705a4890e7174a42127c58489568b3518"
+}
