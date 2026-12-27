@@ -1,0 +1,32 @@
+name: Reproduce compatibility evidence
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Python tests and synthetic vectors
+        run: |
+          python -B -m unittest -v
+          python -B pq_compat.py selftest
+          python -B pq_compat.py vectors > vectors.json
+      - name: Install exact SDK dependency tree
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Reproduce pinned offline SDK observations
+        run: |
+          node js_probe.mjs < vectors.json > actual-js-sdk-report.json
+          cmp js-sdk-report.json actual-js-sdk-report.json
