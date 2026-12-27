@@ -1,0 +1,77 @@
+{
+  "schema": "quantumguard.sdk-observations.v1",
+  "sdk": "https://github.com/solana-foundation/solana-go",
+  "sdk_commit": "4f34c4daa22a71a1a7976431342e0d5b1f2706b1",
+  "sdk_license": "Apache-2.0",
+  "go_version": "go version go1.26.0 linux/amd64",
+  "profile": "invalid synthetic signatures; offline parser only",
+  "observations": [
+    {
+      "id": "oversize",
+      "wire_sha256": "b03fbe922e1bc541fcbfe92e645f524336c1b1371a7de256a380cc902df70625",
+      "wire_bytes": 8244,
+      "decoded": false,
+      "error": "invalid transaction discriminator: 0x82"
+    },
+    {
+      "id": "trailing-byte",
+      "wire_sha256": "3831a12bf7af4d73fafa59c1eedd0f0626bce3227ab894ac0c1dae410d006a76",
+      "wire_bytes": 3845,
+      "decoded": false,
+      "error": "invalid transaction discriminator: 0x82"
+    },
+    {
+      "id": "truncated-pq",
+      "wire_sha256": "c6e0e383c39d8069d98b751a3f6e6adb65277717f7f6ee95b68dc2753f3c276d",
+      "wire_bytes": 3843,
+      "decoded": false,
+      "error": "invalid transaction discriminator: 0x82"
+    },
+    {
+      "id": "unknown-scheme",
+      "wire_sha256": "74a36f2218cfe26bc5d4013aa15fd0040575924d05b880cd3d6e49070d8c36be",
+      "wire_bytes": 175,
+      "decoded": false,
+      "error": "invalid transaction discriminator: 0x82"
+    },
+    {
+      "id": "unsupported-version",
+      "wire_sha256": "32d596939245e7777851c7c9f92bbd1d756dcebcd8c9e68d4d5b26c7392b81b3",
+      "wire_bytes": 101,
+      "decoded": false,
+      "error": "invalid transaction discriminator: 0x83"
+    },
+    {
+      "id": "v1-ed25519",
+      "wire_sha256": "9cb800dadf02439c0fb605c67ee49168a786e6c1a835fccaf2cde7226fce5b17",
+      "wire_bytes": 174,
+      "decoded": true,
+      "sdk_message_version_enum": 2,
+      "signature_count": 1,
+      "message_bytes": 110,
+      "exact_roundtrip": true
+    },
+    {
+      "id": "v2-ed25519",
+      "wire_sha256": "f27dda15884ca58b58cf8b58eb3e6689f24684e5d71edddddf38de799f44146f",
+      "wire_bytes": 175,
+      "decoded": false,
+      "error": "invalid transaction discriminator: 0x82"
+    },
+    {
+      "id": "v2-mixed",
+      "wire_sha256": "5594f62dff9b9e298a7eb8b726f15573010ad1c880a1549d4905a101cacf891e",
+      "wire_bytes": 3941,
+      "decoded": false,
+      "error": "invalid transaction discriminator: 0x82"
+    },
+    {
+      "id": "v2-ml-dsa-44",
+      "wire_sha256": "a8d2e1c80220790660eea7bb36b9e4ff3eda3c4e05ee49df0e18c21fdc49d355",
+      "wire_bytes": 3844,
+      "decoded": false,
+      "error": "invalid transaction discriminator: 0x82"
+    }
+  ],
+  "receipt_sha256": "5683d2ccf28955b60878173565823271a542f1c705e1198631f2a592ef3b2e14"
+}
