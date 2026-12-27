@@ -2,7 +2,7 @@
 Experimental v0.1, **offline static checker**, not a wallet or security audit. It flags migration-sensitive source patterns: v0 transaction builders, Ed25519-specific paths, packet size assumptions, transaction IDs derived from the first signature, and existing key import formats. Every finding is a review hint, not proof of a vulnerability.
 
 ## Run
-Python 3.10+; no dependencies and no network calls:
+Python 3.10+; no dependencies and no network calls for the static checker:
 ```sh
 python quantumguard.py path/to/project
 python quantumguard.py path/to/project --fail-on-findings
@@ -40,6 +40,33 @@ produces a deterministic SHA-256-bound report. It does not execute the adapter
 or independently certify its responses. The self-test only verifies our own
 reference shape parser. Configuration masks other than zero are not covered;
 this is not full Solana transaction sanitization, RPC interoperability,
-cryptographic verification, or mainnet evidence. Next: test a pinned external
-SDK/indexer implementation against the same vectors, document actual differences,
-and verify behavior against read-only Edgenet responses.
+cryptographic verification, or mainnet evidence.
+
+## Independent SDK probe: first measured result
+
+The [SDK adapter](sdk_probe.py) invokes the real Solana Foundation Go SDK at
+[pinned commit 4f34c4d](https://github.com/solana-foundation/solana-go/tree/4f34c4daa22a71a1a7976431342e0d5b1f2706b1),
+using Go 1.26.0. It is not a second implementation of our reference parser.
+The [measured JSON receipt](sdk-report.json) records the exact fixture hashes,
+actual decode results and round-trip behavior for all nine vectors.
+
+| Test | Actual result |
+|---|---|
+| v1 Ed25519 synthetic vector | Decoded, 110-byte message, exact 174-byte round trip |
+| Seven v2 vectors | Rejected at discriminator 0x82 |
+| Unsupported 0x83 vector | Rejected at discriminator 0x83 |
+
+This pre-v2 SDK does not yet test typed signature internals. Rejection is a migration
+finding, not a vulnerability. A read-only check of the public Edgenet RPC found
+Agave 5.0.0-alpha.2 healthy; four sampled confirmed blocks were empty, so no v2
+network transaction was verified. No synthetic signatures were submitted.
+
+Reproduce the offline SDK observations after reviewing the dependency:
+```sh
+git clone https://github.com/solana-foundation/solana-go.git
+git -C solana-go checkout 4f34c4daa22a71a1a7976431342e0d5b1f2706b1
+python sdk_probe.py --sdk-dir solana-go --go go > sdk-observations.json
+```
+Build dependencies may be downloaded. Use `--offline` after caching them.
+Next: compare a v2-aware independent implementation and public Edgenet data;
+then add an auditable CI integration and developer migration report.
