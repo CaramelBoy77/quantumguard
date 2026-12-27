@@ -94,3 +94,11 @@ proof of validity. Do not send these vectors to a network.
 With `--project`, only local static-review paths, line numbers and gate hints
 are emitted. No application is certified; even a clean scan may miss issues.
 The report and its tests are reproducible locally and in CI.
+
+## Independent Qavvi interoperability evidence
+
+[Eleven reproducible checks](QAVVI.md) exercise a pinned public Qavvi readiness
+action against published, expired or synthetic fixtures. The measured
+[receipt](qavvi-report.json) separates envelope decoding, cryptographic
+authentication, size headroom and public replay evidence. No network
+submission, wallet access or endorsement is involved.
